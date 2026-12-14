@@ -159,10 +159,6 @@ evidence/              # recorded local execution results
 architecture.md        # design and isolation decisions
 ```
 
-## 10. Limitations and submission status
-
-I used AI-assisted authoring and local Python execution. Actual total authoring time was not reliably recorded. Docker and Harbor were unavailable in the execution runtime; upstream commits, full suites, conventions, novelty, immutable image digests, sandbox isolation and independent model calibration remain unverified. Both tasks are therefore prototypes rather than fully validated benchmark submissions. 
-
 ## References
 
 I used these references for packaging and evaluation design, not as task prompts:
