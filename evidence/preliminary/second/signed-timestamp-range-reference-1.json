@@ -1,0 +1,48 @@
+{
+  "score": 0.0,
+  "success": false,
+  "criteria": [
+    {
+      "id": "test_all_modes",
+      "passed": false,
+      "weight": 25,
+      "blocker": true,
+      "output": "test_all_modes (contract.Contract.test_all_modes) ... ERROR\n\n======================================================================\nERROR: test_all_modes (contract.Contract.test_all_modes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/signed-timestamp-range/tests/contract.py\", line 11, in test_all_modes\n    token=Huge('key').sign(b'hello'); s=Clock('key')\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/timed.py\", line 48, in sign\n    timestamp = base64_encode(int_to_bytes(self.get_timestamp()))\n                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/encoding.py\", line 50, in int_to_bytes\n    return _int_to_bytes(num).lstrip(b\"\\x00\")\n           ~~~~~~~~~~~~~^^^^^\nstruct.error: 'Q' format requires 0 <= number <= 18446744073709551615\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "id": "test_serializers",
+      "passed": false,
+      "weight": 20,
+      "blocker": true,
+      "output": "test_serializers (contract.Contract.test_serializers) ... ERROR\n\n======================================================================\nERROR: test_serializers (contract.Contract.test_serializers)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/signed-timestamp-range/tests/contract.py\", line 19, in test_serializers\n    token=cls('key',signer=Huge).dumps({'x':1}); s=cls('key',signer=Clock)\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/serializer.py\", line 317, in dumps\n    rv = self.make_signer(salt).sign(payload)\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/timed.py\", line 48, in sign\n    timestamp = base64_encode(int_to_bytes(self.get_timestamp()))\n                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/encoding.py\", line 50, in int_to_bytes\n    return _int_to_bytes(num).lstrip(b\"\\x00\")\n           ~~~~~~~~~~~~~^^^^^\nstruct.error: 'Q' format requires 0 <= number <= 18446744073709551615\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "id": "test_conversion_errors",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_conversion_errors (contract.Contract.test_conversion_errors) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_unrelated_exception",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_unrelated_exception (contract.Contract.test_unrelated_exception) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_regression",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_regression (contract.Contract.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_invalid_signature",
+      "passed": false,
+      "weight": 10,
+      "blocker": false,
+      "output": "test_invalid_signature (contract.Contract.test_invalid_signature) ... ERROR\n\n======================================================================\nERROR: test_invalid_signature (contract.Contract.test_invalid_signature)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/signed-timestamp-range/tests/contract.py\", line 39, in test_invalid_signature\n    with self.assertRaises(BadTimeSignature): Clock('wrong').unsign(Huge('key').sign(b'x'))\n                                                                    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/timed.py\", line 48, in sign\n    timestamp = base64_encode(int_to_bytes(self.get_timestamp()))\n                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp1_y1sj7j/workspace/itsdangerous/encoding.py\", line 50, in int_to_bytes\n    return _int_to_bytes(num).lstrip(b\"\\x00\")\n           ~~~~~~~~~~~~~^^^^^\nstruct.error: 'Q' format requires 0 <= number <= 18446744073709551615\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+    }
+  ]
+}

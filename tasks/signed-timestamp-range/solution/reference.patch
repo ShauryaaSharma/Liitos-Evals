@@ -1,0 +1,53 @@
+--- a/itsdangerous/timed.py
++++ b/itsdangerous/timed.py
+@@ -134,6 +134,14 @@
+         if ts_int is None:
+             raise BadTimeSignature("Malformed timestamp", payload=value)
+ 
++        # Validate representability even when the caller does not request
++        # the signing date. Keep platform-specific datetime failures within
++        # the signature error contract.
++        try:
++            ts_dt = self.timestamp_to_datetime(ts_int)
++        except (ValueError, OSError, OverflowError) as exc:
++            raise BadTimeSignature("Malformed timestamp", payload=value) from exc
++
+         # Check timestamp is not older than max_age
+         if max_age is not None:
+             age = self.get_timestamp() - ts_int
+@@ -142,18 +150,18 @@
+                 raise SignatureExpired(
+                     f"Signature age {age} > {max_age} seconds",
+                     payload=value,
+-                    date_signed=self.timestamp_to_datetime(ts_int),
++                    date_signed=ts_dt,
+                 )
+ 
+             if age < 0:
+                 raise SignatureExpired(
+                     f"Signature age {age} < 0 seconds",
+                     payload=value,
+-                    date_signed=self.timestamp_to_datetime(ts_int),
++                    date_signed=ts_dt,
+                 )
+ 
+         if return_timestamp:
+-            return value, self.timestamp_to_datetime(ts_int)
++            return value, ts_dt
+ 
+         return value
+ 
+--- /dev/null
++++ b/tests/test_new_regression.py
+@@ -0,0 +1,11 @@
++import unittest
++from datetime import timezone
++from itsdangerous import TimestampSigner, TimedSerializer, URLSafeTimedSerializer, BadTimeSignature, SignatureExpired
++class Huge(TimestampSigner):
++ def get_timestamp(self): return 2**63
++class Clock(TimestampSigner):
++ now=100
++ def get_timestamp(self): return self.now
++class Regression(unittest.TestCase):
++ def test_unrepresentable(self):
++  with self.assertRaises(BadTimeSignature): Clock("key").unsign(Huge("key").sign(b"x"))

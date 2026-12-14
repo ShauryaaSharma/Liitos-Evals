@@ -1,0 +1,4 @@
+Fix weighted replacement in cachetools. Updating an existing key to a larger value must charge only the net size increase while the old entry remains resident. Evict through the existing policy in its normal order only until the replacement fits; if the target itself is evicted, its old weight must no longer be credited. Preserve insertion and touch behavior, expiration, custom getsizeof, rejection of oversized values without eviction, and public APIs. Add regression tests covering ordinary and timed caches, including target eviction and exact capacity. Avoid unrelated refactors.
+
+
+When finished, publish your changes as a unified Git patch against the starting commit at `/logs/artifacts/submission.patch`, including any new regression tests. For example, from `/workspace`, use `git add -N .` and `git diff --binary HEAD > /logs/artifacts/submission.patch` after creating the destination directory. The verifier will apply this patch to a fresh workspace.

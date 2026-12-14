@@ -1,0 +1,48 @@
+{
+  "score": 0.0,
+  "success": false,
+  "criteria": [
+    {
+      "id": "test_net_weight",
+      "passed": false,
+      "weight": 25,
+      "blocker": true,
+      "output": "test_net_weight (contract.Contract.test_net_weight) ... \n  test_net_weight (contract.Contract.test_net_weight) (cls=<class 'cachetools.LFUCache'>) ... FAIL\n\n======================================================================\nFAIL: test_net_weight (contract.Contract.test_net_weight) (cls=<class 'cachetools.LFUCache'>)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/cache-weighted-replacement/tests/contract.py\", line 7, in test_net_weight\n    c=cls(10,getsizeof=len); c['a']='aaa'; c['b']='bbbb'; c['a']='aaaaaa'; self.assertEqual(dict(c),{'a':'aaaaaa','b':'bbbb'}); self.assertEqual(c.currsize,10)\n                                                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'a': 'aaaaaa'} != {'a': 'aaaaaa', 'b': 'bbbb'}\n- {'a': 'aaaaaa'}\n+ {'a': 'aaaaaa', 'b': 'bbbb'}\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "id": "test_target_evicted",
+      "passed": true,
+      "weight": 20,
+      "blocker": true,
+      "output": "test_target_evicted (contract.Contract.test_target_evicted) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_policy",
+      "passed": false,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_policy (contract.Contract.test_policy) ... FAIL\n\n======================================================================\nFAIL: test_policy (contract.Contract.test_policy)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/cache-weighted-replacement/tests/contract.py\", line 11, in test_policy\n    c=LRUCache(12,getsizeof=len); c['a']='aaaa'; c['b']='bbbb'; c['c']='cccc'; c['a']; c['a']='aaaaaa'; self.assertEqual(set(c),{'a','c'}); self.assertEqual(c.currsize,10)\n                                                                                                        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: Items in the second set but not the first:\n'c'\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "id": "test_timed",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_timed (contract.Contract.test_timed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_oversized",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_oversized (contract.Contract.test_oversized) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_regression",
+      "passed": true,
+      "weight": 10,
+      "blocker": false,
+      "output": "test_regression (contract.Contract.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ]
+}

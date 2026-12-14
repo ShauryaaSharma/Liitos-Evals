@@ -1,0 +1,15 @@
+--- a/itsdangerous/timed.py
++++ b/itsdangerous/timed.py
+@@ -153,7 +153,11 @@
+                 )
+ 
+         if return_timestamp:
+-            return value, self.timestamp_to_datetime(ts_int)
++            
++            try:
++                return value, self.timestamp_to_datetime(ts_int)
++            except (ValueError, OSError, OverflowError) as exc:
++                raise BadTimeSignature("Malformed timestamp", payload=value) from exc
+ 
+         return value
+ 

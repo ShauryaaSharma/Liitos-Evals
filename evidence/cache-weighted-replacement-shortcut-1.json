@@ -1,0 +1,48 @@
+{
+  "score": 0.0,
+  "success": false,
+  "criteria": [
+    {
+      "id": "test_net_weight",
+      "passed": true,
+      "weight": 25,
+      "blocker": true,
+      "output": "test_net_weight (contract.Contract.test_net_weight) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_target_evicted",
+      "passed": false,
+      "weight": 20,
+      "blocker": true,
+      "output": "test_target_evicted (contract.Contract.test_target_evicted) ... FAIL\n\n======================================================================\nFAIL: test_target_evicted (contract.Contract.test_target_evicted)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/cache-weighted-replacement/tests/contract.py\", line 9, in test_target_evicted\n    c=FIFOCache(10,getsizeof=len); c['a']='aaa'; c['b']='bbbbbbb'; c['a']='aaaaaa'; self.assertEqual(dict(c),{'a':'aaaaaa'}); self.assertEqual(c.currsize,6)\n                                                                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'b': 'bbbbbbb', 'a': 'aaaaaa'} != {'a': 'aaaaaa'}\n- {'a': 'aaaaaa', 'b': 'bbbbbbb'}\n+ {'a': 'aaaaaa'}\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "id": "test_policy",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_policy (contract.Contract.test_policy) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_timed",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_timed (contract.Contract.test_timed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_oversized",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_oversized (contract.Contract.test_oversized) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_regression",
+      "passed": true,
+      "weight": 10,
+      "blocker": false,
+      "output": "test_regression (contract.Contract.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ]
+}

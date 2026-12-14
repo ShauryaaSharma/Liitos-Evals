@@ -1,0 +1,46 @@
+cache-weighted-replacement baseline 0.0 False
+cache-weighted-replacement baseline 0.0 False
+cache-weighted-replacement reference 1.0 True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+cache-weighted-replacement reference 1.0 True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+cache-weighted-replacement shortcut 0.0 False
+signed-timestamp-range baseline 0.0 False
+signed-timestamp-range baseline 0.0 False
+signed-timestamp-range reference 0.0 False
+E
+======================================================================
+ERROR: test_unrepresentable (test_new_regression.Regression.test_unrepresentable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp1_y1sj7j/workspace/tests/test_new_regression.py", line 11, in test_unrepresentable
+    with self.assertRaises(BadTimeSignature): Clock("key").unsign(Huge("key").sign(b"x"))
+                                                                  ~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/tmp1_y1sj7j/workspace/itsdangerous/timed.py", line 48, in sign
+    timestamp = base64_encode(int_to_bytes(self.get_timestamp()))
+                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp1_y1sj7j/workspace/itsdangerous/encoding.py", line 50, in int_to_bytes
+    return _int_to_bytes(num).lstrip(b"\x00")
+           ~~~~~~~~~~~~~^^^^^
+struct.error: 'Q' format requires 0 <= number <= 18446744073709551615
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+Traceback (most recent call last):
+  File "/mnt/data/liitos-frontiercode/tools/qc.py", line 15, in <module>
+    subprocess.run([sys.executable,'-m','unittest','discover','-s','tests'],cwd=work,env=dict(os.environ,PYTHONPATH=str(work)),check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/pyvenv/bin/python', '-m', 'unittest', 'discover', '-s', 'tests']' returned non-zero exit status 1.

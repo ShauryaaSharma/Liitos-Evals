@@ -1,0 +1,48 @@
+{
+  "score": 1.0,
+  "success": true,
+  "criteria": [
+    {
+      "id": "test_all_modes",
+      "passed": true,
+      "weight": 25,
+      "blocker": true,
+      "output": "test_all_modes (contract.Contract.test_all_modes) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_serializers",
+      "passed": true,
+      "weight": 20,
+      "blocker": true,
+      "output": "test_serializers (contract.Contract.test_serializers) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_conversion_errors",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_conversion_errors (contract.Contract.test_conversion_errors) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_unrelated_exception",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_unrelated_exception (contract.Contract.test_unrelated_exception) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_regression",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_regression (contract.Contract.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_invalid_signature",
+      "passed": true,
+      "weight": 10,
+      "blocker": false,
+      "output": "test_invalid_signature (contract.Contract.test_invalid_signature) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ]
+}

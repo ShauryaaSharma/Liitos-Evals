@@ -1,0 +1,48 @@
+{
+  "score": 0.9,
+  "success": true,
+  "criteria": [
+    {
+      "id": "test_net_weight",
+      "passed": true,
+      "weight": 25,
+      "blocker": true,
+      "output": "test_net_weight (contract.Contract.test_net_weight) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_target_evicted",
+      "passed": true,
+      "weight": 20,
+      "blocker": true,
+      "output": "test_target_evicted (contract.Contract.test_target_evicted) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_policy",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_policy (contract.Contract.test_policy) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_timed",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_timed (contract.Contract.test_timed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_oversized",
+      "passed": true,
+      "weight": 15,
+      "blocker": true,
+      "output": "test_oversized (contract.Contract.test_oversized) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "test_regression",
+      "passed": false,
+      "weight": 10,
+      "blocker": false,
+      "output": "test_regression (contract.Contract.test_regression) ... FAIL\n\n======================================================================\nFAIL: test_regression (contract.Contract.test_regression)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/data/liitos-frontiercode/tasks/cache-weighted-replacement/tests/contract.py\", line 18, in test_regression\n    c=FIFOCache(5,getsizeof=len); c['a']='aaa'; c['b']='bb'; c['a']='a'; c['c']='cc'; self.assertEqual(c.currsize,5); c['d']='d'; self.assertEqual(set(c),{'b','c','d'})\n                                                                                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Items in the first set but not the second:\n'a'\nItems in the second set but not the first:\n'b'\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+    }
+  ]
+}

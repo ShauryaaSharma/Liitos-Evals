@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test_all_modes",
+    "requirement": "all modes",
+    "check": "contract.Contract.test_all_modes",
+    "evidence": "unittest exit status and output",
+    "weight": 25,
+    "blocker": true
+  },
+  {
+    "id": "test_serializers",
+    "requirement": "serializers",
+    "check": "contract.Contract.test_serializers",
+    "evidence": "unittest exit status and output",
+    "weight": 20,
+    "blocker": true
+  },
+  {
+    "id": "test_conversion_errors",
+    "requirement": "conversion errors",
+    "check": "contract.Contract.test_conversion_errors",
+    "evidence": "unittest exit status and output",
+    "weight": 15,
+    "blocker": true
+  },
+  {
+    "id": "test_unrelated_exception",
+    "requirement": "unrelated exception",
+    "check": "contract.Contract.test_unrelated_exception",
+    "evidence": "unittest exit status and output",
+    "weight": 15,
+    "blocker": true
+  },
+  {
+    "id": "test_regression",
+    "requirement": "regression",
+    "check": "contract.Contract.test_regression",
+    "evidence": "unittest exit status and output",
+    "weight": 15,
+    "blocker": true
+  },
+  {
+    "id": "test_invalid_signature",
+    "requirement": "invalid signature",
+    "check": "contract.Contract.test_invalid_signature",
+    "evidence": "unittest exit status and output",
+    "weight": 10,
+    "blocker": false
+  }
+]

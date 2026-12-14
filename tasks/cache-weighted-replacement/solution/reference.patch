@@ -1,0 +1,23 @@
+--- a/cachetools/__init__.py
++++ b/cachetools/__init__.py
+@@ -78,7 +78,11 @@
+         if size > maxsize:
+             raise ValueError("value too large")
+         if key not in self.__data or self.__size[key] < size:
+-            while self.__currsize + size > maxsize:
++            while (
++                self.__currsize + size
++                - (self.__size[key] if key in self.__data else 0)
++                > maxsize
++            ):
+                 self.popitem()
+         if key in self.__data:
+             diffsize = size - self.__size[key]
+--- /dev/null
++++ b/tests/test_new_regression.py
+@@ -0,0 +1,5 @@
++import unittest
++from cachetools import FIFOCache, LRUCache, LFUCache, RRCache, TTLCache, TLRUCache, Cache
++class Regression(unittest.TestCase):
++ def test_weighted_replacement(self):
++  c=LRUCache(10,getsizeof=len); c[1]="aaa"; c[2]="bbbb"; c[1]="aaaaaa"; self.assertEqual(set(c),{1,2}); self.assertEqual(c.currsize,10)

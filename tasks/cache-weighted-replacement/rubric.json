@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test_net_weight",
+    "requirement": "net weight",
+    "check": "contract.Contract.test_net_weight",
+    "evidence": "unittest exit status and output",
+    "weight": 25,
+    "blocker": true
+  },
+  {
+    "id": "test_target_evicted",
+    "requirement": "target evicted",
+    "check": "contract.Contract.test_target_evicted",
+    "evidence": "unittest exit status and output",
+    "weight": 20,
+    "blocker": true
+  },
+  {
+    "id": "test_policy",
+    "requirement": "policy",
+    "check": "contract.Contract.test_policy",
+    "evidence": "unittest exit status and output",
+    "weight": 15,
+    "blocker": true
+  },
+  {
+    "id": "test_timed",
+    "requirement": "timed",
+    "check": "contract.Contract.test_timed",
+    "evidence": "unittest exit status and output",
+    "weight": 15,
+    "blocker": true
+  },
+  {
+    "id": "test_oversized",
+    "requirement": "oversized",
+    "check": "contract.Contract.test_oversized",
+    "evidence": "unittest exit status and output",
+    "weight": 15,
+    "blocker": true
+  },
+  {
+    "id": "test_regression",
+    "requirement": "regression",
+    "check": "contract.Contract.test_regression",
+    "evidence": "unittest exit status and output",
+    "weight": 10,
+    "blocker": false
+  }
+]

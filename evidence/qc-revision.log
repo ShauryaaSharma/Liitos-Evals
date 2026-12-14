@@ -1,0 +1,30 @@
+cache-weighted-replacement baseline 0.0 False
+cache-weighted-replacement baseline 0.0 False
+cache-weighted-replacement reference 1.0 True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+cache-weighted-replacement reference 1.0 True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+cache-weighted-replacement shortcut 0.0 False
+signed-timestamp-range baseline 0.0 False
+signed-timestamp-range baseline 0.0 False
+signed-timestamp-range reference 1.0 True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+signed-timestamp-range reference 1.0 True
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+signed-timestamp-range shortcut 0.0 False
